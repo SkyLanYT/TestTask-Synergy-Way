@@ -1,0 +1,44 @@
+[project]
+name = "synergy-way-task"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]",
+  "pydantic-settings",
+  "celery",
+  "redis",
+  "httpx",
+  "Faker",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+exclude = '''
+(
+  ^\.venv/
+| ^venv/
+| ^migrations/
+| ^alembic/
+)
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [
+  ".venv",
+  "venv",
+  "migrations",
+  "alembic",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+combine-as-imports = true
